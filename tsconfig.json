@@ -7,17 +7,19 @@
       "esnext"
     ],
     "alwaysStrict": true,
+    "skipLibCheck": true,
     "strict": true,
     "preserveConstEnums": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "sourceMap": true,
     "esModuleInterop": true,
     "types": [
       "@cloudflare/workers-types",
-      "@cloudflare/vitest-pool-workers",
+      "@cloudflare/vitest-plugin",
+      "@cloudflare/vitest-plugin/types",
       "@types/node"
     ],
-    "allowJs": true,
+    "allowJs": true
   },
   "include": [
     "src",

@@ -1,4 +1,5 @@
 import { describe, expect, test, vi, afterEach, beforeEach } from 'vitest'
+import type { Mock } from 'vitest'
 import { env } from 'cloudflare:test'
 
 vi.mock('../src/state_compression', () => ({
@@ -267,7 +268,10 @@ describe('takeout proxy handler', () => {
 
     expect(result.status).toEqual(200)
     // The fetch mock should have been called with GET
-    const fetchCalls = global.fetch.mock.calls;
+    // 2026-12-31 Joy Ziteng https://github.com/nelsonjchen/gtr-proxy
+    // `global.fetch` is typed as the plain `fetch` function; the mock assigned
+    // in `beforeEach` is a `vi.fn()`, so the `.mock` accessor needs the cast.
+    const fetchCalls = (global.fetch as unknown as Mock).mock.calls;
     expect(fetchCalls.length).toBeGreaterThan(0);
     const [url, init] = fetchCalls[0];
     expect(url.toString()).toContain('https://');

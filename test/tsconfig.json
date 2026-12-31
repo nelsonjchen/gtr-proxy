@@ -1,0 +1,19 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "@cloudflare/workers-types",
+      "@cloudflare/vitest-plugin",
+      "@cloudflare/vitest-plugin/types",
+      "@types/node"
+    ]
+  },
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "../node_modules",
+    "../dist"
+  ]
+}
